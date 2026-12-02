@@ -48,15 +48,18 @@ local function render()
   tooltip ..= "\nClick to show/hide agent · Super+C"
   barWidget.setTooltip(tooltip)
   local logo = noctalia.getConfig("bar_logo")
-  if (state == "idle" or state == "done")
-      and logo ~= nil and logo ~= "" and noctalia.fileExists(logo) then
-    barWidget.setImage(logo, false, 18)
-  else
-    barWidget.setGlyph(glyphs[state])
+  local hasLogo = logo ~= nil and logo ~= "" and noctalia.fileExists(logo)
+  local children = {}
+  if hasLogo then
+    table.insert(children, ui.image({ path = logo, width = 18, height = 18, fit = "contain" }))
   end
-  barWidget.setText(labels[state])
-  barWidget.setColor(colors[state])
-  barWidget.setGlyphColor(colors[state])
+  local color = colors[state]
+  if not hasLogo or (state ~= "idle" and state ~= "done") then
+    table.insert(children, ui.glyph({ name = glyphs[state], size = hasLogo and 13 or 18, color = color ~= "" and color or nil }))
+  end
+  table.insert(children, ui.label({ text = labels[state], color = color ~= "" and color or nil }))
+  local stack = barWidget.isVertical() and ui.column or ui.row
+  barWidget.render(stack({ gap = 3, align = "center" }, children))
 end
 
 function onClick()
