@@ -1,0 +1,8 @@
+{
+  "settings": {
+    "bar_logo": {
+      "label": "Bar logo",
+      "description": "Image used to identify the app on the desktop bar."
+    }
+  }
+}

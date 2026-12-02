@@ -8,6 +8,13 @@ tags = ["ai", "bar", "development"]
 icon = "sparkles"
 description = "Antigravity activity from lifecycle hooks; click to toggle the agent scratchpad."
 
+[[setting]]
+key = "bar_logo"
+type = "file"
+label_key = "settings.bar_logo.label"
+description_key = "settings.bar_logo.description"
+default = ""
+
 [[widget]]
 id = "bar"
 entry = "bar.luau"

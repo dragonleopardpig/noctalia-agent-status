@@ -47,7 +47,13 @@ local function render()
   end
   tooltip ..= "\nClick to show/hide agent · Super+C"
   barWidget.setTooltip(tooltip)
-  barWidget.setGlyph(glyphs[state])
+  local logo = noctalia.getConfig("bar_logo")
+  if (state == "idle" or state == "done")
+      and logo ~= nil and logo ~= "" and noctalia.fileExists(logo) then
+    barWidget.setImage(logo, false, 18)
+  else
+    barWidget.setGlyph(glyphs[state])
+  end
   barWidget.setText(labels[state])
   barWidget.setColor(colors[state])
   barWidget.setGlyphColor(colors[state])
