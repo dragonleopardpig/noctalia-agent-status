@@ -45,7 +45,7 @@ local function render()
       tooltip ..= "\nLast update · " .. failure.reported_at
     end
   end
-  tooltip ..= "\nClick to show/hide agent · Super+C"
+  tooltip ..= "\nClick to show/hide agent · Super+A"
   barWidget.setTooltip(tooltip)
   local logo = noctalia.getConfig("bar_logo")
   local hasLogo = logo ~= nil and logo ~= "" and noctalia.fileExists(logo)
