@@ -206,13 +206,19 @@ def snapshot():
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("hook").add_argument("event", choices=EVENTS)
-    commands.add_parser("status")
-    commands.add_parser("watch")
-    commands.add_parser("run").add_argument("arguments", nargs=argparse.REMAINDER)
-    args = parser.parse_args()
+    if len(sys.argv) >= 2 and sys.argv[1] == "run":
+        extra_args = sys.argv[2:]
+        if extra_args[:1] == ["--"]:
+            extra_args = extra_args[1:]
+        args = argparse.Namespace(command="run", arguments=extra_args)
+    else:
+        parser = argparse.ArgumentParser(description=__doc__)
+        commands = parser.add_subparsers(dest="command", required=True)
+        commands.add_parser("hook").add_argument("event", choices=EVENTS)
+        commands.add_parser("status")
+        commands.add_parser("watch")
+        commands.add_parser("run").add_argument("arguments", nargs=argparse.REMAINDER)
+        args = parser.parse_args()
     if args.command == "hook":
         try:
             handle_hook(args.event, json.load(sys.stdin))

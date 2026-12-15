@@ -169,6 +169,11 @@ class AgentStatusTests(unittest.TestCase):
         data = json.loads(result.stdout)
         self.assertEqual(data["args"], ["--dangerously-skip-permissions"])
         self.assertEqual(str(data["pid"]), data["tracked"])
+        forwarded = subprocess.run([sys.executable, str(script), "run", "--continue"],
+                                   env={**os.environ, "HOME": str(self.root)},
+                                   capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(forwarded.stdout)["args"],
+                         ["--dangerously-skip-permissions", "--continue"])
 
 
 if __name__ == "__main__":
