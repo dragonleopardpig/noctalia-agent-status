@@ -45,7 +45,7 @@ local function render()
       tooltip ..= "\nLast update · " .. failure.reported_at
     end
   end
-  tooltip ..= "\nClick to show/hide agent · Super+A"
+  tooltip ..= "\nClick to open agent · Super+A"
   barWidget.setTooltip(tooltip)
   local logo = noctalia.getConfig("bar_logo")
   local hasLogo = logo ~= nil and logo ~= "" and noctalia.fileExists(logo)
@@ -62,8 +62,10 @@ local function render()
   barWidget.render(stack({ gap = 3, align = "center" }, children))
 end
 
+-- The desktop's opener (Noctalia suite, on the shell's PATH): agy in a tiled window, or the
+-- one already open; a new one resumes the conversation.
 function onClick()
-  noctalia.runAsync({ "umbriel", "msg", "scratchpad-toggle:agent" })
+  noctalia.runAsync({ "noctalia-agent-open" })
 end
 
 function onConfigChanged()

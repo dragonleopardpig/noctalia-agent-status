@@ -1,11 +1,11 @@
 [[plugin]]
 id          = "local/agent-status"
 name        = "Desktop Agent Status"
-version     = "1.0.3"
+version     = "1.0.4"
 author      = "local"
 license     = "MIT"
 icon        = "sparkles"
-description = "Antigravity activity from lifecycle hooks; click to toggle the agent scratchpad."
+description = "Antigravity activity from lifecycle hooks; click to open the agent or go to it."
 deprecated  = false
 plugin_api  = 45
 tags        = ["ai", "bar", "development"]
